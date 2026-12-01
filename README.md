@@ -80,11 +80,28 @@ Die früheren Fassungen des Films liegen unter `archive/v1/`.
 
 ## AndyNope: A Little Journey
 
-Das separate Musikvideo erzählt AndyNopes Reise als animiertes Retro-Sci-Fi-Abenteuer.
-Die Komposition `AndyJourney` verwendet den mitgelieferten Song in voller Länge
-(ca. 4:19 Minuten, 1280 × 720, 24 fps).
+Pixel-Art-Musikvideo zum Song „Little Journey“ (4:19 Minuten, 1920 × 1080, 30 fps).
+AndyNope findet einen gefallenen Stern und bringt ihn zum Star Gate zurück – quer
+durch Wüste, Schrottplatz und Wolkenmeer, mit neuen Freunden und gegen die
+Schrott-Drohnen und ihren Wächter. Erzählt wird mit englischen Sprechblasen.
 
 ```powershell
 npm run dev             # Komposition AndyJourney in Remotion Studio auswählen
 npm run render:journey  # Export nach out/andynope-little-journey.mp4
+npm run sheets:journey  # Übersichtsbögen nach out/journey-sheets/ (ein Bild pro Beat)
 ```
+
+| Ort | Inhalt |
+| --- | --- |
+| `src/andynope/AndyJourney.tsx` | Schnittfolge: alle Einstellungen mit ihrer Länge in Takten |
+| `src/andynope/shots/` | die Einstellungen, in fünf Akten |
+| `src/andynope/sprites.tsx` | Figuren: AndyNope, Lumi (Stern), Bolt (Roboter), Nimbus (Himmelswal), Drohnen, Warden |
+| `src/andynope/world.tsx`, `sets.tsx` | Himmel, Kulissen und Effekte |
+| `src/andynope/engine.tsx` | Pixel-Leinwand, Pixelschrift, Sprechblasen, Kamera |
+| `public/andynope/little-journey.mp3` | der Song |
+
+Der Song läuft mit genau 90 BPM: ein Beat sind 20 Bilder, ein Takt 80. Alle
+Einstellungen sind in Takten bemessen (`ACT1` … `ACT5`), damit Schnitte, Schüsse und
+Explosionen auf der Musik liegen. Gezeichnet wird auf einer Leinwand von
+480 × 270 Pixeln, die vierfach vergrössert ausgegeben wird. Die Komposition
+`AndySpriteSheet` zeigt alle Figuren und Gesichtsausdrücke auf einen Blick.

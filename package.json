@@ -7,6 +7,7 @@
     "dev": "remotion studio src/index.ts",
     "render": "remotion render src/index.ts WaasFilm out/uniq-waas.mp4",
     "render:journey": "remotion render src/index.ts AndyJourney out/andynope-little-journey.mp4",
+    "sheets:journey": "remotion render src/index.ts AndyJourneySheet out/journey-sheets --sequence --image-format=jpeg",
     "voice:setup": "node scripts/setup-voice.mjs",
     "voice": "node scripts/build-voice.mjs",
     "voice:probe": "node scripts/probe-voice.mjs",
