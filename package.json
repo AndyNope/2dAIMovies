@@ -1,0 +1,30 @@
+{
+  "name": "unq-video-studio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "remotion studio src/index.ts",
+    "render": "remotion render src/index.ts WaasFilm out/uniq-waas.mp4",
+    "voice:setup": "node scripts/setup-voice.mjs",
+    "voice": "node scripts/build-voice.mjs",
+    "voice:probe": "node scripts/probe-voice.mjs",
+    "music": "node scripts/build-music.mjs",
+    "audio": "npm run voice && npm run music",
+    "sheets": "remotion render src/index.ts WaasContactSheet out/sheets --sequence --image-format=jpeg",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.548",
+    "@remotion/fonts": "4.0.548",
+    "react": "19.1.1",
+    "react-dom": "19.1.1",
+    "remotion": "4.0.548"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "typescript": "^5.9.0"
+  }
+}

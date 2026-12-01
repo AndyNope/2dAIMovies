@@ -1,0 +1,55 @@
+{
+  "voice": "de_DE-thorsten-high",
+  "lengthScale": 1.1,
+  "scenes": [
+    {
+      "id": "hook",
+      "speak": "Ein neuer Arbeitsplatz? Bei Junique ist das so einfach wie onlain einkaufen.",
+      "lead": 20,
+      "tail": 14,
+      "minFrames": 150
+    },
+    {
+      "id": "shop",
+      "speak": "Im Junique Schopp das passende Gerät auswählen, ein Klick, und die Bestellung ist unterwegs.",
+      "lead": 16,
+      "tail": 16,
+      "minFrames": 190
+    },
+    {
+      "id": "delivery",
+      "speak": "Unser Lieferwagen bringt alles direkt vor die Tür. Ins Büro, oder nach Hause.",
+      "lead": 18,
+      "tail": 24,
+      "minFrames": 190
+    },
+    {
+      "id": "setup",
+      "speak": "Auspacken, einschalten, anmelden. Den Rest übernimmt Autopilot: Apps, Einstellungen und Sicherheit richten sich ganz von selbst ein.",
+      "lead": 18,
+      "tail": 24,
+      "minFrames": 270
+    },
+    {
+      "id": "care",
+      "speak": "Und danach? Bleiben wir dran. Wir halten jedes Gerät aktuell und sicher, und sind da, wenn jemand Hilfe braucht.",
+      "lead": 16,
+      "tail": 18,
+      "minFrames": 220
+    },
+    {
+      "id": "recap",
+      "speak": "Bestellt. Geliefert. Eingerichtet. Betreut.",
+      "lead": 14,
+      "tail": 8,
+      "minFrames": 110
+    },
+    {
+      "id": "endcard",
+      "speak": "Junique. Der Arbeitsplatz, der einfach läuft.",
+      "lead": 22,
+      "tail": 66,
+      "minFrames": 150
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "fps": 30,
+  "scenes": [
+    {
+      "id": "opening",
+      "from": 0,
+      "duration": 84
+    },
+    {
+      "id": "shop",
+      "from": 84,
+      "duration": 198
+    },
+    {
+      "id": "delivery",
+      "from": 282,
+      "duration": 132
+    },
+    {
+      "id": "unboxing",
+      "from": 414,
+      "duration": 103
+    },
+    {
+      "id": "autopilot",
+      "from": 517,
+      "duration": 220
+    },
+    {
+      "id": "operations",
+      "from": 737,
+      "duration": 251
+    },
+    {
+      "id": "closing",
+      "from": 988,
+      "duration": 204
+    },
+    {
+      "id": "end-card",
+      "from": 1192,
+      "duration": 96
+    }
+  ],
+  "audio": [
+    {
+      "file": "shop-order.wav",
+      "from": 94,
+      "duration": 174
+    },
+    {
+      "file": "delivery.wav",
+      "from": 292,
+      "duration": 211
+    },
+    {
+      "file": "autopilot.wav",
+      "from": 527,
+      "duration": 196
+    },
+    {
+      "file": "managed-service.wav",
+      "from": 747,
+      "duration": 227
+    },
+    {
+      "file": "closing.wav",
+      "from": 998,
+      "duration": 180
+    }
+  ]
+}
