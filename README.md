@@ -77,3 +77,14 @@ unverändert bleibt.
   <https://www.remotion.dev/license>.
 
 Die früheren Fassungen des Films liegen unter `archive/v1/`.
+
+## AndyNope: A Little Journey
+
+Das separate Musikvideo erzählt AndyNopes Reise als animiertes Retro-Sci-Fi-Abenteuer.
+Die Komposition `AndyJourney` verwendet den mitgelieferten Song in voller Länge
+(ca. 4:19 Minuten, 1280 × 720, 24 fps).
+
+```powershell
+npm run dev             # Komposition AndyJourney in Remotion Studio auswählen
+npm run render:journey  # Export nach out/andynope-little-journey.mp4
+```
