@@ -1,0 +1,53 @@
+{
+  "scenes": [
+    {
+      "id": "hook",
+      "speak": "En neue Arbeitsplatz? Bi Junik isch das so eifach wie online iichaufe.",
+      "lead": 20,
+      "tail": 14,
+      "minFrames": 150
+    },
+    {
+      "id": "shop",
+      "speak": "Im Junik Shop s passende Gerät ussueche, ein Klick, und d Bstellig isch underwägs.",
+      "lead": 16,
+      "tail": 16,
+      "minFrames": 190
+    },
+    {
+      "id": "delivery",
+      "speak": "S Gerät wird direkt vor d Türe glieferet. Is Büro oder nach Huus.",
+      "lead": 18,
+      "tail": 24,
+      "minFrames": 190
+    },
+    {
+      "id": "setup",
+      "speak": "Uuspacke, iischalte, aamälde. De Rest übernimmt Autopilot: Apps, Iistellige und Sicherheit richte sich ganz vo sälber ii.",
+      "lead": 18,
+      "tail": 24,
+      "minFrames": 270
+    },
+    {
+      "id": "care",
+      "speak": "Und nacher? Blibed mir dra. Mir halte jedes Gerät aktuell und sicher und sind da, wenn öpper Hilf bruucht.",
+      "lead": 16,
+      "tail": 18,
+      "minFrames": 220
+    },
+    {
+      "id": "recap",
+      "speak": "Bstellt. Glieferet. Iigrichtet. Betreut.",
+      "lead": 14,
+      "tail": 8,
+      "minFrames": 110
+    },
+    {
+      "id": "endcard",
+      "speak": "Junik. De Arbeitsplatz, wo eifach lauft.",
+      "lead": 22,
+      "tail": 66,
+      "minFrames": 150
+    }
+  ]
+}

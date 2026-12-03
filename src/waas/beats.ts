@@ -1,5 +1,9 @@
-import timing from './timing.json';
+import standardTiming from './timing.json';
+import swissTiming from './timing-ch.json';
 import {clamp} from './theme';
+
+export const IS_SWISS = process.env.REMOTION_LANGUAGE === 'gsw';
+const timing = IS_SWISS ? swissTiming : standardTiming;
 
 export type SceneId =
   | 'hook'
@@ -49,12 +53,18 @@ export const hookBeats = {
   click: hookLine2 + 40,
 };
 
-const shopClick = clamp(cue('shop', 1, 0.5), 80, sceneOf('shop').duration - 70);
+const shopScene = sceneOf('shop');
+const shopClick = clamp(
+  shopScene.cues.find((frame) => frame >= 80) ?? Math.round(shopScene.duration * 0.5),
+  80,
+  shopScene.duration - 70,
+);
+const shopShipped = shopScene.cues.find((frame) => frame > shopClick);
 export const shopBeats = {
   cards: 12,
   select: shopClick - 40,
   click: shopClick + 2,
-  shipped: Math.max(shopClick + 18, cue('shop', 2, 0.62) + 2),
+  shipped: Math.max(shopClick + 18, (shopShipped ?? shopClick + 18) + 2),
 };
 
 const deliveryDuration = sceneOf('delivery').duration;
@@ -144,6 +154,7 @@ export const SOUND_EVENTS: SoundEvent[] = [
   at('shop', shopBeats.cards + 10, 'pop', 0.3),
   at('shop', shopBeats.cards + 16, 'pop', 0.3),
   at('shop', shopBeats.cards + 22, 'pop', 0.3),
+  at('shop', shopBeats.cards + 28, 'pop', 0.3),
   at('shop', shopBeats.select, 'click', 0.6),
   at('shop', shopBeats.click, 'click', 0.8),
   at('shop', shopBeats.click + 4, 'ding', 0.4),

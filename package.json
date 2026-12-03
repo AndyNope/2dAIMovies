@@ -6,11 +6,15 @@
   "scripts": {
     "dev": "remotion studio src/index.ts",
     "render": "remotion render src/index.ts WaasFilm out/uniq-waas.mp4",
+    "dev:ch": "remotion studio src/index.ts --env-file=.env.swiss",
+    "render:ch": "remotion render src/index.ts WaasFilm out/uniq-waas-schweizerdeutsch.mp4 --env-file=.env.swiss",
     "voice:setup": "node scripts/setup-voice.mjs",
     "voice": "node scripts/build-voice.mjs",
     "voice:probe": "node scripts/probe-voice.mjs",
     "music": "node scripts/build-music.mjs",
     "audio": "npm run voice && npm run music",
+    "voice:ch": "tools\\qwen-tts-native\\Scripts\\python.exe scripts/build-voice-ch.py && node scripts/build-voice.mjs --swiss",
+    "audio:ch": "npm run voice:ch && node scripts/build-music.mjs --swiss",
     "sheets": "remotion render src/index.ts WaasContactSheet out/sheets --sequence --image-format=jpeg",
     "typecheck": "tsc --noEmit"
   },

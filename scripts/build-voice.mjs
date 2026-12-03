@@ -11,19 +11,20 @@ import {fileURLToPath} from 'node:url';
 import {peak, readWav, rms, writeWav} from './lib/wav.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+const swiss = process.argv.includes('--swiss');
 const narration = JSON.parse(
-  readFileSync(join(root, 'src', 'waas', 'narration.json'), 'utf8'),
+  readFileSync(join(root, 'src', 'waas', swiss ? 'narration-ch.json' : 'narration.json'), 'utf8'),
 );
 const piper = join(root, 'tools', 'piper', 'piper.exe');
 const model = join(root, 'tools', 'voices', `${narration.voice}.onnx`);
-const takesDir = join(root, 'tools', 'takes');
-const outputDir = join(root, 'public', 'waas', 'vo');
+const takesDir = join(root, 'tools', swiss ? 'takes-ch' : 'takes');
+const outputDir = join(root, 'public', 'waas', swiss ? 'vo-ch' : 'vo');
 const fresh = process.argv.includes('--fresh');
 const FPS = 30;
 const TARGET_RMS = 0.15;
 const CEILING = 0.74;
 
-if (!existsSync(piper) || !existsSync(model)) {
+if (!swiss && (!existsSync(piper) || !existsSync(model))) {
   throw new Error('Voice engine missing. Run "npm run voice:setup" first.');
 }
 mkdirSync(takesDir, {recursive: true});
@@ -31,6 +32,12 @@ mkdirSync(outputDir, {recursive: true});
 
 const speak = (scene) => {
   const take = join(takesDir, `${scene.id}.wav`);
+  if (swiss) {
+    if (!existsSync(take)) {
+      throw new Error(`Missing Swiss German take for "${scene.id}". Run the Swiss voice generator first.`);
+    }
+    return {...readWav(take), cached: true};
+  }
   const note = join(takesDir, `${scene.id}.txt`);
   const recipe = `${narration.voice}|${narration.lengthScale}|${scene.speak}`;
   const cached =
@@ -164,7 +171,7 @@ for (const scene of narration.scenes) {
 }
 
 writeFileSync(
-  join(root, 'src', 'waas', 'timing.json'),
+  join(root, 'src', 'waas', swiss ? 'timing-ch.json' : 'timing.json'),
   `${JSON.stringify({fps: FPS, durationInFrames: cursor, scenes}, null, 2)}\n`,
 );
 console.log(`Film length: ${(cursor / FPS).toFixed(1)}s`);

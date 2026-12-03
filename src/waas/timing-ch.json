@@ -1,0 +1,95 @@
+{
+  "fps": 30,
+  "durationInFrames": 1644,
+  "scenes": [
+    {
+      "id": "hook",
+      "from": 0,
+      "duration": 291,
+      "voFrom": 20,
+      "voDuration": 257,
+      "cues": [
+        21,
+        40,
+        119,
+        192,
+        220,
+        249
+      ]
+    },
+    {
+      "id": "shop",
+      "from": 291,
+      "duration": 233,
+      "voFrom": 307,
+      "voDuration": 201,
+      "cues": [
+        17,
+        114,
+        147
+      ]
+    },
+    {
+      "id": "delivery",
+      "from": 524,
+      "duration": 208,
+      "voFrom": 542,
+      "voDuration": 166,
+      "cues": [
+        19,
+        120,
+        155
+      ]
+    },
+    {
+      "id": "setup",
+      "from": 732,
+      "duration": 299,
+      "voFrom": 750,
+      "voDuration": 257,
+      "cues": [
+        19,
+        69,
+        103,
+        169,
+        188
+      ]
+    },
+    {
+      "id": "care",
+      "from": 1031,
+      "duration": 260,
+      "voFrom": 1047,
+      "voDuration": 226,
+      "cues": [
+        17,
+        54,
+        107
+      ]
+    },
+    {
+      "id": "recap",
+      "from": 1291,
+      "duration": 174,
+      "voFrom": 1305,
+      "voDuration": 152,
+      "cues": [
+        14,
+        54,
+        96,
+        140
+      ]
+    },
+    {
+      "id": "endcard",
+      "from": 1465,
+      "duration": 179,
+      "voFrom": 1487,
+      "voDuration": 91,
+      "cues": [
+        23,
+        56
+      ]
+    }
+  ]
+}

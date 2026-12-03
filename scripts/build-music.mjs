@@ -8,11 +8,13 @@ import {fileURLToPath} from 'node:url';
 import {peak, rms, writeWav} from './lib/wav.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+const swiss = process.argv.includes('--swiss');
 const timing = JSON.parse(
-  readFileSync(join(root, 'src', 'waas', 'timing.json'), 'utf8'),
+  readFileSync(join(root, 'src', 'waas', swiss ? 'timing-ch.json' : 'timing.json'), 'utf8'),
 );
 const outputDir = join(root, 'public', 'waas');
-mkdirSync(join(outputDir, 'sfx'), {recursive: true});
+const effectsDir = swiss ? 'sfx-ch' : 'sfx';
+mkdirSync(join(outputDir, effectsDir), {recursive: true});
 
 const SR = 44100;
 const TAU = Math.PI * 2;
@@ -443,7 +445,7 @@ mixInto(send, echoes, 0.4);
 mixInto(dry, reverb(send), 0.05);
 
 finish(dry, 0.25, 1.6);
-writeWav(join(outputDir, 'music.wav'), SR, [dry.l, dry.r]);
+writeWav(join(outputDir, swiss ? 'music-ch.wav' : 'music.wav'), SR, [dry.l, dry.r]);
 
 // --- Sound effects ---------------------------------------------------------
 
@@ -516,7 +518,7 @@ const effects = {
 };
 
 for (const [name, clip] of Object.entries(effects)) {
-  writeWav(join(outputDir, 'sfx', `${name}.wav`), SR, [clip]);
+  writeWav(join(outputDir, effectsDir, `${name}.wav`), SR, [clip]);
 }
 
 // --- Report ----------------------------------------------------------------

@@ -6,7 +6,7 @@ import {
   staticFile,
   useCurrentFrame,
 } from 'remotion';
-import {DURATION, SCENES, SOUND_EVENTS, type SceneId} from './beats';
+import {DURATION, IS_SWISS, SCENES, SOUND_EVENTS, type SceneId} from './beats';
 import {Wipes} from './parts/Stage';
 import {CareScene} from './scenes/CareScene';
 import {DeliveryScene} from './scenes/DeliveryScene';
@@ -65,7 +65,7 @@ export const WaasFilm: FC = () => {
       <Wipes frame={frame} />
 
       <Audio
-        src={staticFile('waas/music.wav')}
+        src={staticFile(IS_SWISS ? 'waas/music-ch.wav' : 'waas/music.wav')}
         volume={(f) =>
           MUSIC_LEVEL - (MUSIC_LEVEL - MUSIC_UNDER_VOICE) * voicePresence(f)
         }
@@ -77,7 +77,7 @@ export const WaasFilm: FC = () => {
           from={scene.voFrom}
           durationInFrames={Math.min(scene.voDuration + 15, DURATION - scene.voFrom)}
         >
-          <Audio src={staticFile(`waas/vo/${scene.id}.wav`)} />
+          <Audio src={staticFile(`waas/${IS_SWISS ? 'vo-ch' : 'vo'}/${scene.id}.wav`)} />
         </Sequence>
       ))}
       {SOUND_EVENTS.map((event, index) => (
@@ -87,7 +87,7 @@ export const WaasFilm: FC = () => {
           from={event.frame}
           durationInFrames={Math.min(60, DURATION - event.frame)}
         >
-          <Audio src={staticFile(`waas/sfx/${event.sound}.wav`)} volume={event.volume} />
+          <Audio src={staticFile(`waas/${IS_SWISS ? 'sfx-ch' : 'sfx'}/${event.sound}.wav`)} volume={event.volume} />
         </Sequence>
       ))}
     </AbsoluteFill>

@@ -1,95 +1,97 @@
 {
   "fps": 30,
-  "durationInFrames": 1408,
+  "durationInFrames": 1374,
   "scenes": [
     {
       "id": "hook",
       "from": 0,
-      "duration": 174,
+      "duration": 169,
       "voFrom": 20,
-      "voDuration": 140,
+      "voDuration": 135,
       "cues": [
         21,
-        82
+        76
       ]
     },
     {
       "id": "shop",
-      "from": 174,
+      "from": 169,
       "duration": 190,
-      "voFrom": 190,
-      "voDuration": 152,
+      "voFrom": 185,
+      "voDuration": 148,
       "cues": [
         17,
-        93,
-        119
-      ]
-    },
-    {
-      "id": "delivery",
-      "from": 364,
-      "duration": 190,
-      "voFrom": 382,
-      "voDuration": 140,
-      "cues": [
-        19,
-        108,
-        134
-      ]
-    },
-    {
-      "id": "setup",
-      "from": 554,
-      "duration": 292,
-      "voFrom": 572,
-      "voDuration": 250,
-      "cues": [
-        20,
-        47,
-        73,
-        103,
-        160,
-        180
-      ]
-    },
-    {
-      "id": "care",
-      "from": 846,
-      "duration": 243,
-      "voFrom": 862,
-      "voDuration": 209,
-      "cues": [
-        17,
-        52,
+        43,
         92,
-        161,
-        221
-      ]
-    },
-    {
-      "id": "recap",
-      "from": 1089,
-      "duration": 141,
-      "voFrom": 1103,
-      "voDuration": 119,
-      "cues": [
-        15,
-        49,
-        80,
         115
       ]
     },
     {
+      "id": "delivery",
+      "from": 359,
+      "duration": 190,
+      "voFrom": 377,
+      "voDuration": 132,
+      "cues": [
+        19,
+        94,
+        125
+      ]
+    },
+    {
+      "id": "setup",
+      "from": 549,
+      "duration": 281,
+      "voFrom": 567,
+      "voDuration": 239,
+      "cues": [
+        19,
+        47,
+        72,
+        99,
+        153,
+        168,
+        192
+      ]
+    },
+    {
+      "id": "care",
+      "from": 830,
+      "duration": 231,
+      "voFrom": 846,
+      "voDuration": 197,
+      "cues": [
+        17,
+        48,
+        86,
+        153,
+        176,
+        208
+      ]
+    },
+    {
+      "id": "recap",
+      "from": 1061,
+      "duration": 134,
+      "voFrom": 1075,
+      "voDuration": 112,
+      "cues": [
+        15,
+        44,
+        73,
+        107
+      ]
+    },
+    {
       "id": "endcard",
-      "from": 1230,
-      "duration": 178,
-      "voFrom": 1252,
-      "voDuration": 90,
+      "from": 1195,
+      "duration": 179,
+      "voFrom": 1217,
+      "voDuration": 91,
       "cues": [
         23,
-        50,
-        83,
-        107
+        48,
+        84
       ]
     }
   ]

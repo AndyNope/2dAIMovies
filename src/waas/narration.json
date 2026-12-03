@@ -1,24 +1,24 @@
 {
   "voice": "de_DE-thorsten-high",
-  "lengthScale": 1.1,
+  "lengthScale": 1.0,
   "scenes": [
     {
       "id": "hook",
-      "speak": "Ein neuer Arbeitsplatz? Bei Junique ist das so einfach wie onlain einkaufen.",
+      "speak": "Ein neuer Arbeitsplatz? Bei Junik ist das so einfach wie onlain einkaufen.",
       "lead": 20,
       "tail": 14,
       "minFrames": 150
     },
     {
       "id": "shop",
-      "speak": "Im Junique Schopp das passende Gerät auswählen, ein Klick, und die Bestellung ist unterwegs.",
+      "speak": "Im Junik Schopp das passende Gerät auswählen, ein Klick, und die Bestellung ist unterwegs.",
       "lead": 16,
       "tail": 16,
       "minFrames": 190
     },
     {
       "id": "delivery",
-      "speak": "Unser Lieferwagen bringt alles direkt vor die Tür. Ins Büro, oder nach Hause.",
+      "speak": "Das Gerät wird direkt vor die Tür geliefert. Ins Büro, oder nach Hause.",
       "lead": 18,
       "tail": 24,
       "minFrames": 190
@@ -32,7 +32,7 @@
     },
     {
       "id": "care",
-      "speak": "Und danach? Bleiben wir dran. Wir halten jedes Gerät aktuell und sicher, und sind da, wenn jemand Hilfe braucht.",
+      "speak": "Und danach? Bleiben wir drann. Wir halten jedes Gerät aktuell und sicher, und sind da, wenn jemand Hilfe braucht.",
       "lead": 16,
       "tail": 18,
       "minFrames": 220
@@ -46,7 +46,7 @@
     },
     {
       "id": "endcard",
-      "speak": "Junique. Der Arbeitsplatz, der einfach läuft.",
+      "speak": "Junik. Der Arbeitsplatz, der einfach läuft.",
       "lead": 22,
       "tail": 66,
       "minFrames": 150

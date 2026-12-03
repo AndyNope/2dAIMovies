@@ -16,7 +16,7 @@ import {
 import {C, FONT, easeInOut, glide, pop, tween} from '../theme';
 
 const BROWSER = {left: 330, top: 76, width: 1260, height: 790};
-const CARD = {top: 286, width: 364, height: 372, gap: 40, left: 44};
+const CARD = {top: 286, width: 278, height: 372, gap: 20, left: 44};
 const BUTTON = {left: 916, top: 684, width: 300, height: 70};
 
 const screenFill = (from: string, to: string) => (
@@ -31,13 +31,11 @@ const screenFill = (from: string, to: string) => (
 
 const PRODUCTS: Array<{
   name: string;
-  detail: string;
   tint: string;
   device: ReactNode;
 }> = [
   {
-    name: 'Notebook Light',
-    detail: 'Leicht und mobil',
+    name: 'Lite',
     tint: C.sky,
     device: (
       <Laptop width={170} style={{left: '50%', top: 150}}>
@@ -46,8 +44,7 @@ const PRODUCTS: Array<{
     ),
   },
   {
-    name: 'Notebook Pro',
-    detail: 'Mehr Leistung für jeden Tag',
+    name: 'Standard',
     tint: C.pinkSoft,
     device: (
       <Laptop width={200} style={{left: '50%', top: 156}}>
@@ -56,22 +53,21 @@ const PRODUCTS: Array<{
     ),
   },
   {
-    name: 'Desktop Set',
-    detail: 'Für den festen Arbeitsplatz',
+    name: 'Performance',
     tint: C.mintSoft,
     device: (
-      <svg
-        viewBox="0 0 240 150"
-        width={240}
-        height={150}
-        style={{position: 'absolute', left: 62, top: 14}}
-      >
-        <rect x={40} y={6} width={160} height={100} rx={10} fill="#1b1d33" />
-        <rect x={48} y={14} width={144} height={84} rx={5} fill="#3aa98a" />
-        <rect x={110} y={106} width={20} height={22} fill="#b9bccb" />
-        <rect x={84} y={126} width={72} height={8} rx={4} fill="#b9bccb" />
-        <rect x={56} y={140} width={128} height={9} rx={4.5} fill="#d5d7e3" />
-      </svg>
+      <Laptop width={190} style={{left: '50%', top: 156}}>
+        {screenFill('#21866c', '#72c7a8')}
+      </Laptop>
+    ),
+  },
+  {
+    name: 'Elegance',
+    tint: C.lilac,
+    device: (
+      <Laptop width={180} style={{left: '50%', top: 153}}>
+        {screenFill('#5b6298', '#b5a8d7')}
+      </Laptop>
     ),
   },
 ];
@@ -339,7 +335,7 @@ export const ShopScene: FC = () => {
                   <div
                     style={{marginTop: 6, color: C.inkMuted, fontSize: 19, fontWeight: 500}}
                   >
-                    {product.detail}
+                    WaaS Arbeitsplatz
                   </div>
                   <div style={{display: 'flex', gap: 10, marginTop: 20}}>
                     {['inkl. Service', 'Autopilot'].map((chip, chipIndex) => (
