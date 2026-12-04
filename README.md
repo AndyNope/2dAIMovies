@@ -105,3 +105,42 @@ Einstellungen sind in Takten bemessen (`ACT1` … `ACT5`), damit Schnitte, Schü
 Explosionen auf der Musik liegen. Gezeichnet wird auf einer Leinwand von
 480 × 270 Pixeln, die vierfach vergrössert ausgegeben wird. Die Komposition
 `AndySpriteSheet` zeigt alle Figuren und Gesichtsausdrücke auf einen Blick.
+
+## AndyNope: Race in Bubblegum Land
+
+Musikvideo im Anime-Stil zum Song „Race in Bubblegum Land“ (2:40 Minuten,
+1920 × 1080, 60 fps). AndyNope entdeckt den Hauptpreis des Bubblegum Grand Prix –
+ein nagelneues Raumschiff – und tritt mit ihrem geflickten Flitzer und Roboter Bolt
+gegen den fünffachen Champion Baron Vex an. Der sabotiert sie nach Kräften:
+Kaugummi im Triebwerk, Gum-Raketen, ein Stromausfall, Minen und am Ende ein
+abgerissener Flügel. Bolt wird kurzerhand zum Ersatzflügel, AndyNope holt sich mit
+einem Gravitationsmanöver den Schwung zurück, gewinnt das Rennen – und Bolt jubelt.
+Erzählt wird mit englischen Sprechblasen.
+
+```powershell
+npm run dev          # Komposition RaceFilm in Remotion Studio auswählen
+npm run render:race  # Export nach out/andynope-race-in-bubblegum-land.mp4
+npm run sheets:race  # Übersichtsbögen nach out/race-sheets/ (ein Bild pro Beat)
+```
+
+| Ort | Inhalt |
+| --- | --- |
+| `src/race/RaceFilm.tsx` | Schnittfolge: alle Einstellungen mit ihrer Länge in Beats |
+| `src/race/shots/` | die 52 Einstellungen, in elf Akten |
+| `src/race/andy.tsx` | AndyNope: Kopf mit Drehung, Mimik und wehendem Haar, Oberkörper |
+| `src/race/cast.tsx` | Bolt, Baron Vex und AndyNope als ganze Figur |
+| `src/race/ships.tsx` | die Raumschiffe von der Seite, von hinten und von vorn |
+| `src/race/world.tsx`, `sets.tsx` | Himmel, Kulissen, Effekte, Verfolgerkamera, Cockpit |
+| `src/race/kit.tsx`, `time.ts` | Bühne, Kamera, Sprechblasen, Taktraster und Bewegungskurven |
+| `public/race/race-in-bubblegum-land.mp3` | der Song |
+
+Der Song läuft mit 155 BPM; der erste Schlag liegt 58 ms nach dem Dateianfang.
+Jede Einstellung ist in Beats bemessen (vier Beats sind ein Takt) und bekommt ihre
+Position als Sekunden `t` und Beats `b` übergeben, sodass Schnitte und Treffer auf
+der Musik liegen: Der Start fällt auf Takt 16, der Boost auf den ersten Refrain
+(Takt 32), der Zieleinlauf auf Takt 86. In den beiden Refrains pumpt das ganze Bild
+leicht im Takt. Alles ist als Vektorgrafik gezeichnet und
+wird für jedes der 60 Bilder pro Sekunde neu berechnet – es gibt keine Einzelbilder,
+die gehalten werden. Die Komposition `RaceLab` zeigt Figuren, Schiffe und Kulissen
+auf einen Blick; `RaceSheet` lässt sich über die Eingaben `step` (Abstand in Beats)
+und `from` (erster Beat) auf einzelne Stellen richten.

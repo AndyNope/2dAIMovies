@@ -8,6 +8,8 @@
     "render": "remotion render src/index.ts WaasFilm out/uniq-waas.mp4",
     "render:journey": "remotion render src/index.ts AndyJourney out/andynope-little-journey.mp4",
     "sheets:journey": "remotion render src/index.ts AndyJourneySheet out/journey-sheets --sequence --image-format=jpeg",
+    "render:race": "remotion render src/index.ts RaceFilm out/andynope-race-in-bubblegum-land.mp4 --crf=25 --x264-preset=slow --audio-bitrate=256k",
+    "sheets:race": "remotion render src/index.ts RaceSheet out/race-sheets --sequence --image-format=jpeg",
     "voice:setup": "node scripts/setup-voice.mjs",
     "voice": "node scripts/build-voice.mjs",
     "voice:probe": "node scripts/probe-voice.mjs",

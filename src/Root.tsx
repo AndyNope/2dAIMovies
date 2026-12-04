@@ -5,6 +5,8 @@ import {FPS} from './waas/theme';
 import {WaasFilm} from './waas/WaasFilm';
 import {AndyJourney, JOURNEY_DURATION, JOURNEY_FPS, JourneySheet, SHEET_COUNT as JOURNEY_SHEETS} from './andynope/AndyJourney';
 import {SpriteSheet} from './andynope/SpriteSheet';
+import {RaceLab} from './race/Lab';
+import {RACE_DURATION, RACE_FPS, RaceFilm, RaceSheet, sheetCount} from './race/RaceFilm';
 
 export const RemotionRoot: React.FC = () => (
   <>
@@ -40,6 +42,18 @@ export const RemotionRoot: React.FC = () => (
       width={1920}
       height={1080}
     />
+    <Composition id="RaceFilm" component={RaceFilm} durationInFrames={RACE_DURATION} fps={RACE_FPS} width={1920} height={1080} />
+    <Composition
+      id="RaceSheet"
+      component={RaceSheet}
+      durationInFrames={sheetCount(1)}
+      fps={RACE_FPS}
+      width={1920}
+      height={1080}
+      defaultProps={{step: 1, from: 0}}
+      calculateMetadata={({props}) => ({durationInFrames: sheetCount(props.step, props.from)})}
+    />
+    <Composition id="RaceLab" component={RaceLab} durationInFrames={7} fps={30} width={1920} height={1080} />
     <Composition
       id="AndySpriteSheet"
       component={SpriteSheet}
