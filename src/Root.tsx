@@ -7,6 +7,7 @@ import {AndyJourney, JOURNEY_DURATION, JOURNEY_FPS, JourneySheet, SHEET_COUNT as
 import {SpriteSheet} from './andynope/SpriteSheet';
 import {RaceLab} from './race/Lab';
 import {RACE_DURATION, RACE_FPS, RaceFilm, RaceSheet, sheetCount} from './race/RaceFilm';
+import {GIRLS_DURATION, GIRLS_FPS, GirlsFilm, GirlsSheet, girlsSheetCount} from './girls/GirlsFilm';
 
 export const RemotionRoot: React.FC = () => (
   <>
@@ -54,6 +55,17 @@ export const RemotionRoot: React.FC = () => (
       calculateMetadata={({props}) => ({durationInFrames: sheetCount(props.step, props.from)})}
     />
     <Composition id="RaceLab" component={RaceLab} durationInFrames={7} fps={30} width={1920} height={1080} />
+    <Composition id="GirlsFilm" component={GirlsFilm} durationInFrames={GIRLS_DURATION} fps={GIRLS_FPS} width={1920} height={1080} />
+    <Composition
+      id="GirlsSheet"
+      component={GirlsSheet}
+      durationInFrames={girlsSheetCount(8)}
+      fps={GIRLS_FPS}
+      width={1920}
+      height={1080}
+      defaultProps={{step: 8, from: 0}}
+      calculateMetadata={({props}) => ({durationInFrames: girlsSheetCount(props.step, props.from)})}
+    />
     <Composition
       id="AndySpriteSheet"
       component={SpriteSheet}

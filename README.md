@@ -144,3 +144,29 @@ wird für jedes der 60 Bilder pro Sekunde neu berechnet – es gibt keine Einzel
 die gehalten werden. Die Komposition `RaceLab` zeigt Figuren, Schiffe und Kulissen
 auf einen Blick; `RaceSheet` lässt sich über die Eingaben `step` (Abstand in Beats)
 und `from` (erster Beat) auf einzelne Stellen richten.
+
+## AndyNope: Girls Wanna Have Fun
+
+Anime-Musikvideo zur Fortsetzung des Rennens (2:56 Minuten, 1920 × 1080, 60 fps):
+AndyNope und Bolt fliegen im gewonnenen Raumschiff zu Lumi. Nach dem Wiedersehen
+feiern sie im Starlight Club, tanzen durch den Weltraum und stürzen schliesslich auf
+einem unbekannten Dschungelplaneten ab. Dort wartet ein fremdes Wesen auf sie –
+**To be continued**.
+
+```powershell
+npm run dev           # Komposition GirlsFilm in Remotion Studio auswählen
+npm run render:girls  # Export nach out/andynope-girls-wanna-have-fun.mp4
+npm run sheets:girls  # Kontaktbögen nach out/girls-sheets/
+```
+
+| Ort | Inhalt |
+| --- | --- |
+| `src/girls/GirlsFilm.tsx` | Schnittfolge, Musik, Taktpuls und Kontaktbogen |
+| `src/girls/shots/` | Reise zu Lumi, Wiedersehen, Party, Weltraumflug und Cliffhanger |
+| `src/girls/cast.tsx` | Lumi im Anime-Stil, Party-Alien, Andy-Nope-Porträt und Cockpit |
+| `src/girls/world.tsx` | Luminiszierender Planet, Club und unbekannter Dschungel |
+| `public/girls/girls-wanna-have-fun.mp3` | der Song |
+
+Die Einstellungen liegen auf einem 139,5-BPM-Raster und werden vollständig animiert
+als Vektorgrafik gerendert. `GirlsSheet` erstellt einen Übersichtsbogen alle acht
+Beats; die MP4-Datei wird lokal nach `out/` exportiert.

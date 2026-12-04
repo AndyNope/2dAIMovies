@@ -10,6 +10,8 @@
     "sheets:journey": "remotion render src/index.ts AndyJourneySheet out/journey-sheets --sequence --image-format=jpeg",
     "render:race": "remotion render src/index.ts RaceFilm out/andynope-race-in-bubblegum-land.mp4 --crf=25 --x264-preset=slow --audio-bitrate=256k",
     "sheets:race": "remotion render src/index.ts RaceSheet out/race-sheets --sequence --image-format=jpeg",
+    "render:girls": "remotion render src/index.ts GirlsFilm out/andynope-girls-wanna-have-fun.mp4 --crf=22 --x264-preset=slow --audio-bitrate=256k",
+    "sheets:girls": "remotion render src/index.ts GirlsSheet out/girls-sheets --sequence --image-format=jpeg",
     "voice:setup": "node scripts/setup-voice.mjs",
     "voice": "node scripts/build-voice.mjs",
     "voice:probe": "node scripts/probe-voice.mjs",
